@@ -1,0 +1,21 @@
+{
+  "name": "FB Tour & Travels",
+  "short_name": "FB Travels",
+  "description": "Srinagar-based destination tour operator specializing in Jammu & Kashmir and Leh Ladakh tour packages, hotels, houseboats and taxi services.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAF6FB",
+  "theme_color": "#1E40C8",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

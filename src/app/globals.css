@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #1E40C8;
+  --color-primary-dark: #14287F;
+  --color-secondary: #166534;
+  --color-secondary-light: #14532D;
+  --color-sky-tint: #EAF6FB;
+  --color-ink: #111111;
+  --color-muted: #5B6470;
+  --color-whatsapp: #166534;
+
+  --font-heading: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Focus visibility for WCAG accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1E40C8;
+  outline-offset: 2px;
+}
+
+/* Reference-inspired gradient-border package card */
+.fb-package-card {
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(135deg, #14287F, #1E40C8 55%, #166534);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 4px 16px rgba(20, 40, 127, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fb-package-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(20, 40, 127, 0.16);
+}
+
+/* Choose Your Adventure split banner (interactive expand + image zoom on desktop hover & mobile/touch tap) */
+.adventure-half {
+  flex: 50 1 0%;
+  transition: flex 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.adventure-half .adventure-photo {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  will-change: transform;
+}
+
+.adventure-split[data-has-active="true"] .adventure-half {
+  flex: 40 1 0%;
+}
+
+.adventure-split[data-has-active="true"] .adventure-half .adventure-photo {
+  filter: brightness(0.88);
+}
+
+.adventure-split[data-has-active="true"] .adventure-half[data-active="true"] {
+  flex: 60 1 0%;
+}
+
+.adventure-split[data-has-active="true"] .adventure-half[data-active="true"] .adventure-photo {
+  transform: scale(1.06);
+  filter: brightness(1);
+}
+
+@media (min-width: 768px) {
+  .adventure-split[data-has-active="true"] .adventure-half {
+    flex: 35 1 0%;
+  }
+
+  .adventure-split[data-has-active="true"] .adventure-half[data-active="true"] {
+    flex: 65 1 0%;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .adventure-split:hover .adventure-half {
+    flex: 35 1 0%;
+  }
+
+  .adventure-split:hover .adventure-half:hover {
+    flex: 65 1 0%;
+  }
+
+  .adventure-half:hover .adventure-photo {
+    transform: scale(1.05);
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal snap strips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* GPU-composited floating WhatsApp pulse (zero layout/paint reflow) */
+@keyframes waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.wa-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #166534;
+  z-index: -1;
+  animation: waPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-tracker-bg {
+  background-color: #FBFCFF;
+  background-image:
+    radial-gradient(640px circle at 10% 10%, rgba(22, 101, 52, 0.22), transparent 62%),
+    radial-gradient(620px circle at 92% 92%, rgba(30, 63, 191, 0.10), transparent 62%),
+    linear-gradient(rgba(30, 63, 191, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 63, 191, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wa-pulse::before {
+    animation: none;
+    display: none;
+  }
+  .fb-package-card:hover {
+    transform: none;
+  }
+  .adventure-half,
+  .adventure-half .adventure-photo {
+    transition: none;
+  }
+  .adventure-half:hover .adventure-photo,
+  .adventure-split[data-has-active="true"] .adventure-half[data-active="true"] .adventure-photo {
+    transform: none;
+  }
+}
